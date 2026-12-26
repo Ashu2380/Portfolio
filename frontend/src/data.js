@@ -20,7 +20,7 @@ export const ROLES = [
 ];
 
 export const STATS = [
-  { count: 6, suffix: '+', label: 'Projects built' },
+  { count: 8, suffix: '+', label: 'Projects built' },
   { count: 6, suffix: '', label: 'Internships done' },
   { count: null, value: '9.2', label: 'B.Tech CGPA' },
   { count: 15, suffix: '+', label: 'Technologies' },
@@ -76,6 +76,26 @@ export const PROJECTS = [
   },
   {
     cat: 'fullstack',
+    catLabel: 'React + Spring Boot',
+    title: 'Raythan Technology',
+    desc: 'Bilingual (English/Hindi) website for a Jaipur testing-equipment manufacturer — product catalogue, quote enquiries and an admin panel on a Spring Boot API.',
+    tags: ['React', 'Tailwind CSS', 'Spring Boot', 'MySQL', 'JWT'],
+    img: '/images/raythan-technology.jpg',
+    badge: '● Live',
+    live: 'https://raythan-technology-red.vercel.app/',
+  },
+  {
+    cat: 'fullstack',
+    catLabel: 'React + Spring Boot',
+    title: 'Astro Acharya',
+    desc: 'Hindi/English website for a Vedic astrology centre — ritual bookings, product store with cart, panchang and a separate admin panel.',
+    tags: ['React', 'Vite', 'Spring Boot', 'PostgreSQL'],
+    img: '/images/astro-acharya.jpg',
+    badge: '● Live',
+    live: 'https://astro-acharya-site.vercel.app/',
+  },
+  {
+    cat: 'fullstack',
     catLabel: 'MERN Stack',
     title: 'Campus Event Hub',
     desc: 'Inter-college event management platform built during the Infosys Springboard internship — React front-end with an Express + MongoDB backend.',
@@ -122,6 +142,7 @@ export const PROJECTS = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     icon: 'fas fa-gamepad',
     cls: 'f4',
+    live: 'https://ashu2380.github.io/Simon-Says-Memory-Game/',
     code: 'https://github.com/Ashu2380/Simon-Says-Memory-Game',
   },
 ];

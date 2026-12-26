@@ -45,9 +45,11 @@ export default function Projects({ projects }) {
                         <i className="fas fa-external-link-alt" />Live Demo
                       </a>
                     )}
-                    <a className="btn btn-line btn-sm" href={p.code} target="_blank" rel="noopener">
-                      <i className="fab fa-github" />Code
-                    </a>
+                    {p.code && (
+                      <a className="btn btn-line btn-sm" href={p.code} target="_blank" rel="noopener">
+                        <i className="fab fa-github" />Code
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>

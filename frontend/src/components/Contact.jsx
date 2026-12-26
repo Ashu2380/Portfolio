@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { Reveal } from '../hooks.jsx';
 
+/**
+ * TEMPORARY: the server has no permanent database yet, so stored messages are lost on restart.
+ * While true, the form opens the visitor's email app instead. Set to false once Postgres is connected.
+ */
+const USE_EMAIL_APP = true;
+
 /** Last path segment of a profile URL, e.g. https://github.com/Ashu2380 -> Ashu2380 */
 const handle = (url) => url.replace(/\/+$/, '').split('/').pop();
 
@@ -31,6 +37,11 @@ export default function Contact({ profile }) {
     if (form.name.trim().length < 2 || !okEmail ||
         form.subject.trim().length < 3 || form.message.trim().length < 10) {
       setNote({ text: 'Please fill all fields correctly (message minimum 10 characters).', ok: false });
+      return;
+    }
+    if (USE_EMAIL_APP) {
+      setNote({ text: `Opening your email app — press Send there. If nothing opens, write to ${profile.email}.`, ok: true });
+      mailto();
       return;
     }
     setSending(true);
