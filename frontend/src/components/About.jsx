@@ -47,7 +47,7 @@ export default function About({ profile }) {
               <article className="card">
                 <h3><i className="fas fa-certificate gold" /> Certifications</h3>
                 <div className="chips">
-                  <span>Java · NPTEL</span><span>Infosys Springboard</span><span>RHCHA</span>
+                  <span>Java · NPTEL</span><span>Infosys Springboard</span><span>RHCSA</span>
                   <span>MongoDB</span><span>Java · Code360</span><span>Trailhead Ranger</span>
                 </div>
               </article>
