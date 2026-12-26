@@ -22,7 +22,7 @@ export default function Hero({ profile }) {
         <div className="hero-panel">
           <div className="hero-grid">
             <div className="hero-copy">
-              <span className="pill"><span className="dot" />Available for opportunities · Jaipur, India</span>
+              <span className="pill"><span className="dot" />Available for opportunities · {P.location}</span>
               <h1>Building apps<br />that <span className="grad">ship &amp; scale.</span></h1>
               <p className="role-line">I&apos;m <strong>{P.name}</strong> — {typed}<span className="caret">|</span></p>
               <p className="lede">Full Stack Developer working across <strong>MERN, Angular, Spring&nbsp;Boot &amp; Salesforce</strong> — 6 production-style projects, 7 internships, CGPA&nbsp;9.2.</p>

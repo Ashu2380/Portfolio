@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { PROFILE } from '../data.js';
 import { Reveal } from '../hooks.jsx';
 
-const INFO = [
-  ['fas fa-envelope', 'Email', PROFILE.email, `mailto:${PROFILE.email}`],
-  ['fas fa-phone', 'Phone', PROFILE.phone, `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}`],
-  ['fas fa-location-dot', 'Location', 'Tonk, Rajasthan, India', null],
-  ['fab fa-linkedin-in', 'LinkedIn', '/in/asharam-saini', PROFILE.linkedin],
-  ['fab fa-github', 'GitHub', '@Ashu2380', PROFILE.github],
+/** Last path segment of a profile URL, e.g. https://github.com/Ashu2380 -> Ashu2380 */
+const handle = (url) => url.replace(/\/+$/, '').split('/').pop();
+
+const infoFor = (p) => [
+  ['fas fa-envelope', 'Email', p.email, `mailto:${p.email}`],
+  ['fas fa-phone', 'Phone', p.phone, `tel:${p.phone.replace(/[^+\d]/g, '')}`],
+  ['fas fa-location-dot', 'Location', p.location, null],
+  ['fab fa-linkedin-in', 'LinkedIn', `/in/${handle(p.linkedin)}`, p.linkedin],
+  ['fab fa-github', 'GitHub', `@${handle(p.github)}`, p.github],
 ];
 
-export default function Contact() {
+export default function Contact({ profile }) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [note, setNote] = useState({ text: '', ok: true });
   const [sending, setSending] = useState(false);
@@ -18,7 +20,7 @@ export default function Contact() {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const mailto = () => {
-    window.location.href = `mailto:${PROFILE.email}?subject=` +
+    window.location.href = `mailto:${profile.email}?subject=` +
       encodeURIComponent(`${form.subject} — ${form.name}`) +
       `&body=` + encodeURIComponent(`${form.message}\n\nFrom: ${form.name} <${form.email}>`);
   };
@@ -65,7 +67,7 @@ export default function Contact() {
         <div className="contact-grid">
           <Reveal>
             <div className="card contact-info">
-              {INFO.map(([ic, label, value, href]) => {
+              {infoFor(profile).map(([ic, label, value, href]) => {
                 const inner = (<><span className="c-ic"><i className={ic} /></span><span><small>{label}</small><strong>{value}</strong></span></>);
                 return href
                   ? <a className="c-row" key={label} href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{inner}</a>

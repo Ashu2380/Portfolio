@@ -40,7 +40,7 @@ export default function App() {
   }, []);
 
   const data = {
-    profile: live.profile || bundled.PROFILE,
+    profile: { ...bundled.PROFILE, ...live.profile },
     projects: live.projects || bundled.PROJECTS,
     skills: live.skills || bundled.SKILLS,
     experience: live.experience || bundled.EXPERIENCE,
@@ -53,7 +53,7 @@ export default function App() {
         <div style={{ padding: '24px 0 60px' }}>
           <Admin onExit={() => { window.location.hash = '#home'; }} />
         </div>
-        <Footer minimal />
+        <Footer minimal profile={data.profile} />
       </>
     );
   }
@@ -61,17 +61,17 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+      <Navbar profile={data.profile} theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main id="main">
         <Hero profile={data.profile} />
-        <About />
+        <About profile={data.profile} />
         <Skills skills={data.skills} />
         <Projects projects={data.projects} />
         <Experience items={data.experience} />
         <Education items={data.education} />
-        <Contact />
+        <Contact profile={data.profile} />
       </main>
-      <Footer />
+      <Footer profile={data.profile} />
     </>
   );
 }

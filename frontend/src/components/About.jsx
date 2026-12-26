@@ -1,16 +1,15 @@
-import { PROFILE } from '../data.js';
 import { Reveal } from '../hooks.jsx';
 
-const FACTS = [
-  ['Location', 'Jaipur, Rajasthan, India'],
-  ['Email', 'asharamsaini2380@gmail.com'],
-  ['Phone', '+91-6350395820'],
+const factsFor = (p) => [
+  ['Location', p.location],
+  ['Email', p.email],
+  ['Phone', p.phone],
   ['Languages', 'English, Hindi'],
   ['Education', 'B.Tech IT · CGPA 9.2'],
   ['Interests', 'Cricket, Volleyball, Tech'],
 ];
 
-export default function About() {
+export default function About({ profile }) {
   return (
     <section id="about" className="section">
       <div className="wrap">
@@ -22,11 +21,11 @@ export default function About() {
               <p>Entry-level Full Stack Developer with hands-on experience across the <strong>MERN stack, Angular, Spring Boot and Salesforce</strong>. Strong foundation in Java, OOP, DSA and SQL/NoSQL databases (SQL, MongoDB, PostgreSQL).</p>
               <p>Shipped production-style web apps, blockchain modules (Ethereum, Cardano) and security-hardened features across <strong>7 internships</strong>. Comfortable in Agile teams, fast to learn, quicker to deliver.</p>
               <dl className="facts">
-                {FACTS.map(([k, v]) => (
+                {factsFor(profile).map(([k, v]) => (
                   <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
                 ))}
               </dl>
-              <a href={PROFILE.resume} download className="btn btn-primary btn-sm">
+              <a href={profile.resume} download className="btn btn-primary btn-sm">
                 <i className="fas fa-download" />Download Resume
               </a>
             </article>

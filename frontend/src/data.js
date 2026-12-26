@@ -122,7 +122,7 @@ export const PROJECTS = [
     tags: ['HTML', 'CSS', 'JavaScript'],
     icon: 'fas fa-gamepad',
     cls: 'f4',
-    code: 'https://github.com/Ashu2380',
+    code: 'https://github.com/Ashu2380/Simon-Says-Memory-Game',
   },
 ];
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { PROFILE } from '../data.js';
 
-export default function Footer({ minimal }) {
+export default function Footer({ minimal, profile }) {
   const [showTop, setShowTop] = useState(false);
   useEffect(() => {
     const h = () => setShowTop(window.scrollY > 600);
@@ -12,12 +11,12 @@ export default function Footer({ minimal }) {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
-        <p>© 2026 <strong>{PROFILE.name}</strong> · Built with discipline &amp; caffeine
+        <p>© 2026 <strong>{profile.name}</strong> · Built with discipline &amp; caffeine
           {!minimal && <span> · <a href="#/admin" className="admin-link">Admin</a></span>}</p>
         <div className="social-row sm">
-          <a href={PROFILE.github} target="_blank" rel="noopener" aria-label="GitHub"><i className="fab fa-github" /></a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><i className="fab fa-linkedin-in" /></a>
-          <a href={`mailto:${PROFILE.email}`} aria-label="Email"><i className="fas fa-envelope" /></a>
+          <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><i className="fab fa-github" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><i className="fab fa-linkedin-in" /></a>
+          <a href={`mailto:${profile.email}`} aria-label="Email"><i className="fas fa-envelope" /></a>
         </div>
         {showTop && (
           <button className="icon-btn" aria-label="Back to top"

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { PROFILE } from '../data.js';
 
 const LINKS = [
   ['home', 'Home'], ['about', 'About'], ['skills', 'Skills'],
@@ -7,7 +6,7 @@ const LINKS = [
   ['education', 'Education'], ['contact', 'Contact'],
 ];
 
-export default function Navbar({ theme, onTheme }) {
+export default function Navbar({ profile, theme, onTheme }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
 
@@ -47,7 +46,7 @@ export default function Navbar({ theme, onTheme }) {
           <button className="icon-btn" aria-label="Toggle dark mode" onClick={onTheme}>
             <i className={theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'} />
           </button>
-          <a href={PROFILE.resume} download className="btn btn-dark btn-sm nav-cta">
+          <a href={profile.resume} download className="btn btn-dark btn-sm nav-cta">
             <i className="fas fa-download" /><span>Resume</span>
           </a>
           <button className="icon-btn menu-btn" aria-label="Open menu"

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { adminLogin, adminSave, adminUpload } from '../api.js';
+import { useEffect, useState } from 'react';
+import { adminLogin, adminSave, adminUpload, fetchContent } from '../api.js';
 import * as bundled from '../data.js';
 
 const DEFAULTS = {
@@ -37,6 +37,17 @@ function FA({ label, value, onChange, ph, rows }) {
         onChange={(e) => onChange(e.target.value)} />
     </div>
   );
+}
+const parseTags = (s) => s.split(',').map((t) => t.trim()).filter(Boolean);
+/** Comma-separated tags. Keeps the raw text while typing so commas and spaces survive. */
+function TagsField({ label, tags, onChange, rows }) {
+  const list = tags || [];
+  const [text, setText] = useState(list.join(', '));
+  const shown = parseTags(text).join('\n') === list.join('\n') ? text : list.join(', ');
+  const change = (v) => { setText(v); onChange(parseTags(v)); };
+  return rows
+    ? <FA label={label} rows={rows} value={shown} onChange={change} />
+    : <F label={label} value={shown} onChange={change} />;
 }
 const set = (obj, k) => (v) => ({ ...obj, [k]: v });
 const upd = (setter) => (fn) => setter((prev) => (typeof fn === 'function' ? fn(prev) : fn));
@@ -86,10 +97,18 @@ export default function Admin({ onExit }) {
   const [msg, setMsg] = useState({ t: '', ok: true });
   const [busy, setBusy] = useState(false);
   const [drafts, setDrafts] = useState({}); // section -> edited value
+  const [saved, setSaved] = useState(null); // content stored on the server; null until loaded
 
   const note = (t, ok) => setMsg({ t, ok: !!ok });
-  const draftOf = (s) => (drafts[s] !== undefined ? drafts[s] : DEFAULTS[s]);
+  const draftOf = (s) => (drafts[s] !== undefined ? drafts[s] : (saved?.[s] ?? DEFAULTS[s]));
   const setDraft = (s, v) => setDrafts((d) => ({ ...d, [s]: v }));
+
+  // Fetch saved content before allowing edits, so Save can never overwrite it with defaults.
+  useEffect(() => {
+    if (!token || saved) return;
+    fetchContent().then(setSaved)
+      .catch(() => note('Could not load saved content. Press "Reload saved" to retry.', false));
+  }, [token, saved]);
 
   const login = async (e) => {
     e.preventDefault();
@@ -98,7 +117,7 @@ export default function Admin({ onExit }) {
       const t = await adminLogin(password);
       try { localStorage.setItem('adminToken', t); } catch { /* ignore */ }
       setToken(t);
-      note('Logged in! Open a tab, Load, edit, Save.', true);
+      note('Logged in! Open a tab, edit, Save.', true);
     } catch (err) {
       note(err.message, false);
     } finally {
@@ -113,13 +132,12 @@ export default function Admin({ onExit }) {
   const load = async (s) => {
     setBusy(true);
     try {
-      const r = await fetch('/api/content');
-      const j = await r.json();
-      if (j[s] !== undefined) {
-        setDraft(s, typeof j[s] === 'string' ? JSON.parse(j[s]) : j[s]);
+      const content = await fetchContent();
+      setSaved(content);
+      setDrafts(({ [s]: _discarded, ...rest }) => rest);
+      if (content[s] !== undefined) {
         note(`Loaded saved "${s}".`, true);
       } else {
-        setDraft(s, JSON.parse(JSON.stringify(DEFAULTS[s])));
         note(`No saved "${s}" yet — showing site defaults. Edit + Save to publish.`, true);
       }
     } catch {
@@ -132,7 +150,9 @@ export default function Admin({ onExit }) {
   const save = async (s) => {
     setBusy(true);
     try {
-      await adminSave(token, s, JSON.stringify(draftOf(s)));
+      const value = draftOf(s);
+      await adminSave(token, s, JSON.stringify(value));
+      setSaved((prev) => ({ ...prev, [s]: value }));
       note(`Saved! "${s}" is live — refresh the site to see it.`, true);
     } catch (err) {
       note(err.message, false);
@@ -177,12 +197,14 @@ export default function Admin({ onExit }) {
           ))}
         </div>
         <div className="admin-actions">
-          <button className="btn btn-line btn-sm" disabled={busy} onClick={() => load(tab)}>Load current</button>
-          <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => save(tab)}>
+          <button className="btn btn-line btn-sm" disabled={busy} onClick={() => load(tab)}>Reload saved</button>
+          <button className="btn btn-primary btn-sm" disabled={busy || !saved} onClick={() => save(tab)}>
             {busy ? 'Saving...' : 'Save — go live'}
           </button>
         </div>
         {msg.t && <p className="form-note" style={{ color: msg.ok ? '#059669' : '#dc2626' }}>{msg.t}</p>}
+        {!saved && !msg.t && <p className="muted">Loading saved content…</p>}
+        {saved && <>
         {tab === 'profile' && <ProfileEd value={draftOf('profile')} onChange={(v) => setDraft('profile', v)} />}
         {tab === 'projects' && <ProjectsEd value={draftOf('projects')} onChange={(v) => setDraft('projects', v)} token={token} note={note} />}
         {tab === 'skills' && <SkillsEd value={draftOf('skills')} onChange={(v) => setDraft('skills', v)} />}
@@ -190,6 +212,7 @@ export default function Admin({ onExit }) {
           fields={[['time', 'Period'], ['title', 'Title'], ['desc', 'Description']]} addLabel="Add experience" />}
         {tab === 'education' && <SimpleListEd value={draftOf('education')} onChange={(v) => setDraft('education', v)}
           fields={[['time', 'Period'], ['title', 'Title'], ['place', 'Institute'], ['score', 'Score']]} addLabel="Add education" />}
+        </>}
       </div>
     </div>
   );
@@ -248,8 +271,8 @@ function ProjectsEd({ value, onChange, token, note }) {
                 <F label="Category label" value={p.catLabel} onChange={(v) => setItem(i, { ...p, catLabel: v })} />
               </div>
               <FA label="Description" value={p.desc} onChange={(v) => setItem(i, { ...p, desc: v })} />
-              <F label="Tags (comma separated)" value={(p.tags || []).join(', ')}
-                onChange={(v) => setItem(i, { ...p, tags: v.split(',').map((t) => t.trim()).filter(Boolean) })} />
+              <TagsField label="Tags (comma separated)" tags={p.tags}
+                onChange={(tags) => setItem(i, { ...p, tags })} />
               <ImagePicker value={p.img} token={token} note={note}
                 onChange={(v) => setItem(i, { ...p, img: v })} />
               {!p.img && (
@@ -316,8 +339,8 @@ function SkillsEd({ value, onChange }) {
               </button>
             </div>
           ) : (
-            <FA label="Tags (comma separated)" rows={2} value={(c.tags || []).join(', ')}
-              onChange={(v) => setCat(i, { ...c, tags: v.split(',').map((t) => t.trim()).filter(Boolean) })} />
+            <TagsField label="Tags (comma separated)" rows={2} tags={c.tags}
+              onChange={(tags) => setCat(i, { ...c, tags })} />
           )}
           {c.foot !== undefined && (
             <F label="Footer note" value={c.foot} onChange={(v) => setCat(i, { ...c, foot: v })} />
