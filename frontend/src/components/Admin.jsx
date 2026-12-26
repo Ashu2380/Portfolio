@@ -226,7 +226,7 @@ function ProfileEd({ value, onChange }) {
     <div>
       <div className="frow2">
         <F label="Full name" value={v.name} onChange={s('name')} />
-        <F label="Current role line" value={v.role} onChange={s('role')} ph="SDE-1 · Aiquant" />
+        <F label="Current role line" value={v.role} onChange={s('role')} ph="SDE-1 · AIQUANT" />
       </div>
       <div className="frow2">
         <F label="Location" value={v.location} onChange={s('location')} />

@@ -7,7 +7,7 @@ export function Experience({ items }) {
     <section id="experience" className="section tint">
       <div className="wrap">
         <p className="kicker">— Career so far</p>
-        <h2 className="title">7 internships, <span className="grad">zero fluff</span></h2>
+        <h2 className="title">From 6 internships to <span className="grad">SDE-1</span></h2>
         <div className="timeline">
           {list.map((e) => (
             <Reveal key={e.title} className="t-item">

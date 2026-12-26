@@ -25,7 +25,7 @@ export default function Hero({ profile }) {
               <span className="pill"><span className="dot" />Available for opportunities · {P.location}</span>
               <h1>Building apps<br />that <span className="grad">ship &amp; scale.</span></h1>
               <p className="role-line">I&apos;m <strong>{P.name}</strong> — {typed}<span className="caret">|</span></p>
-              <p className="lede">Full Stack Developer working across <strong>MERN, Angular, Spring&nbsp;Boot &amp; Salesforce</strong> — 6 production-style projects, 7 internships, CGPA&nbsp;9.2.</p>
+              <p className="lede">Full Stack Developer working across <strong>MERN, Angular, Spring&nbsp;Boot &amp; Salesforce</strong> — 6 production-style projects, 6 internships, CGPA&nbsp;9.2.</p>
               <div className="cta-row">
                 <a href="#projects" className="btn btn-light">View Projects<i className="fas fa-arrow-right" /></a>
                 <a href="#contact" className="btn btn-ghost">Contact Me</a>

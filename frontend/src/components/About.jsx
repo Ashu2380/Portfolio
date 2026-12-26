@@ -19,7 +19,7 @@ export default function About({ profile }) {
           <Reveal>
             <article className="card">
               <p>Entry-level Full Stack Developer with hands-on experience across the <strong>MERN stack, Angular, Spring Boot and Salesforce</strong>. Strong foundation in Java, OOP, DSA and SQL/NoSQL databases (SQL, MongoDB, PostgreSQL).</p>
-              <p>Shipped production-style web apps, blockchain modules (Ethereum, Cardano) and security-hardened features across <strong>7 internships</strong>. Comfortable in Agile teams, fast to learn, quicker to deliver.</p>
+              <p>Shipped production-style web apps, blockchain modules (Ethereum, Cardano) and security-hardened features across <strong>6 internships</strong>. Comfortable in Agile teams, fast to learn, quicker to deliver.</p>
               <dl className="facts">
                 {factsFor(profile).map(([k, v]) => (
                   <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
@@ -35,7 +35,8 @@ export default function About({ profile }) {
               <article className="card">
                 <h3><i className="fas fa-trophy gold" /> Highlights</h3>
                 <ul className="ticks">
-                  <li><strong>1st rank</strong> in 7th sem · 2nd in 4th &amp; 6th sem, B.Tech</li>
+                  <li><strong>Research paper</strong> on e-commerce performance &amp; security, accepted at MCT4SD 2025 (Springer)</li>
+                  <li><strong>10 CGPA &amp; 1st rank</strong> in 7th sem · 2nd in 4th &amp; 6th sem, B.Tech</li>
                   <li><strong>2nd rank</strong> in entire school, Class 10 boards</li>
                   <li><strong>Salesforce Trailhead Ranger</strong></li>
                   <li>District-level volleyball player</li>
